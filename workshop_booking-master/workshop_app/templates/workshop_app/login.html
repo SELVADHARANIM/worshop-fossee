@@ -1,0 +1,70 @@
+{% extends 'workshop_app/base.html' %}
+{% load static %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block body_class %}auth-page auth-page--fossee-login{% endblock %}
+
+{% block content %}
+    <div class="fossee-login">
+        <div class="bg-shape1"></div>
+        <div class="bg-shape2"></div>
+
+        <div class="fossee-container">
+            <div class="title">Welcome back</div>
+            <div class="subtitle">Sign in to continue with FOSSEE Workshops</div>
+
+            <div class="content">
+                <div class="left">
+                    <img alt="Login illustration" src="{% static 'workshop_app/img/login-illustration.png' %}">
+                </div>
+
+                <div class="right">
+                    <form method="post">
+                        {% csrf_token %}
+                        {% if form.errors %}
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <div class="alert alert-dismissible alert-danger">
+                                        <button type="button" class="close" data-dismiss="alert">
+                                            <i class="fa fa-close"></i>
+                                        </button>
+                                        <strong>{{ error|escape }}</strong>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-dismissible alert-danger">
+                                    <button type="button" class="close" data-dismiss="alert">
+                                        <i class="fa fa-close"></i>
+                                    </button>
+                                    <strong>{{ error|escape }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <label for="id_username">Username</label>
+                        {{ form.username }}
+
+                        <label for="id_password">Password</label>
+                        {{ form.password }}
+
+                        <div class="remember">
+                            <input id="keep-signed-in" type="checkbox">
+                            <label for="keep-signed-in">Keep me signed in</label>
+                        </div>
+
+                        <button type="submit" class="fossee-btn">Sign In</button>
+
+                        <div class="footer">
+                            New here?
+                            <a href="{% url 'workshop_app:register' %}"><b>Create an account</b></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
